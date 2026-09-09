@@ -1,32 +1,64 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+public enum ExceptionType
+{
+    InCorrectId,
+    InCorrectPw,
+    Both,
+    SuccessfulMatch
+}
+
 public static class StaticUserInfo
 {
-    public const string USERNAME = "SpecialUsername";
-    public const string PASSWORD = "0000";
+    private const string USERNAME = "SpecialUsername";
+    private const string PASSWORD = "0000";
+
+    /**
+     * exception level
+     * 0 -> InCorrect ID
+     * 1 -> InCorrect PW
+     * 2 -> InCorrect Both
+     * 3 -> Successful match
+     */
+    public static void CompareAccount(string username, string password, out ExceptionType exception)
+    {
+        if (username != USERNAME && password != PASSWORD)
+        {
+            exception = ExceptionType.Both;
+        }
+
+        if (username != USERNAME && password == PASSWORD)
+        {
+            exception = ExceptionType.InCorrectId;
+        }
+
+        if (username == USERNAME && password != PASSWORD)
+        {
+            exception = ExceptionType.InCorrectPw;
+        }
+
+        exception = ExceptionType.SuccessfulMatch;
+    }
 }
 
 public class LogIn : MonoBehaviour
 {
-    [SerializeField] private InputField inputFieldID;
-    [SerializeField] private InputField inputFieldPassword;
-    [SerializeField] private TextMeshPro warningText;
+    [SerializeField] private TMP_InputField inputFieldID;
+    [SerializeField] private TMP_InputField inputFieldPassword;
+    [SerializeField] private TMP_Text alertMessage;
     [SerializeField] private Button logInButton;
 
-    private const string WARNINGMESSAGE = "Please enter your ";
+    private const string WarningMessage = "* Please enter your ";
+    private const string ErrorMessage = "* Invalid ";
 
     private void Awake()
     {
-        if (warningText)
+        if (alertMessage)
         {
-            warningText.gameObject.SetActive(false);
-        }
-
-        if (logInButton)
-        {
-            logInButton.gameObject.SetActive(false);
+            alertMessage.gameObject.SetActive(false);
         }
     }
     
@@ -50,6 +82,16 @@ public class LogIn : MonoBehaviour
     
     public void OnSubmitButtonClicked()
     {
+        if (!CheckInputField()) return;
+        
+        StaticUserInfo.CompareAccount(inputFieldID.text, inputFieldPassword.text, out var exception);
+        if (!CompareAccount(exception)) return;
+
+        
+    }
+    
+    private bool CheckInputField()
+    {
         string id = inputFieldID.text;
         string password = inputFieldPassword.text;
 
@@ -58,24 +100,58 @@ public class LogIn : MonoBehaviour
 
         if (isIdEmpty && isPasswordEmpty)
         {
-            const string alertMessage = WARNINGMESSAGE + "ID and PW";
-            ShowAlert(alertMessage);
+            const string message = WarningMessage + "ID and PW";
+            ShowAlert(message);
+            return false;
         }
-        else if (isIdEmpty)
+
+        if (isIdEmpty)
         {
-            const string alertMessage = WARNINGMESSAGE + "ID";
-            ShowAlert(alertMessage);
+            const string message = WarningMessage + "ID";
+            ShowAlert(message);
+            return false;
         }
-        else if (isPasswordEmpty)
+
+        if (isPasswordEmpty)
         {
-            const string alertMessage = WARNINGMESSAGE + "PW";
-            ShowAlert(alertMessage);
+            const string message = WarningMessage + "PW";
+            ShowAlert(message);
+            return false;
         }
+
+        return true;
+    }
+
+    private bool CompareAccount(ExceptionType exception)
+    {
+        switch (exception)
+        {
+            case ExceptionType.InCorrectId:
+                const string inCorrectIDMessage = ErrorMessage + "ID";
+                ShowAlert(inCorrectIDMessage);
+                return false;
+
+            case ExceptionType.InCorrectPw:
+                const string inCorrectPwMessage = ErrorMessage + "PW";
+                ShowAlert(inCorrectPwMessage);
+                return false;
+
+            case ExceptionType.Both:
+                const string inCorrectBothMessage = ErrorMessage + "ID and PW";
+                ShowAlert(inCorrectBothMessage);
+                return false;
+
+            case ExceptionType.SuccessfulMatch:
+                return true;
+        }
+        
+        return false;
     }
     
-    private void ShowAlert(string alertMessage)
+    private void ShowAlert(string message)
     {
-        warningText.text = alertMessage;
-        warningText.gameObject.SetActive(true);
+        alertMessage.text = message;
+        alertMessage.gameObject.SetActive(true);
+        Debug.Log(alertMessage);
     }
 }
