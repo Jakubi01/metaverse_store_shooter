@@ -28,16 +28,19 @@ public static class StaticUserInfo
         if (username != USERNAME && password != PASSWORD)
         {
             exception = ExceptionType.Both;
+            return;
         }
 
         if (username != USERNAME && password == PASSWORD)
         {
             exception = ExceptionType.InCorrectId;
+            return;
         }
 
         if (username == USERNAME && password != PASSWORD)
         {
             exception = ExceptionType.InCorrectPw;
+            return;
         }
 
         exception = ExceptionType.SuccessfulMatch;
@@ -87,6 +90,7 @@ public class LogIn : MonoBehaviour
         StaticUserInfo.CompareAccount(inputFieldID.text, inputFieldPassword.text, out var exception);
         if (!CompareAccount(exception)) return;
 
+        ShowAlert(string.Empty);
         
     }
     
@@ -152,6 +156,5 @@ public class LogIn : MonoBehaviour
     {
         alertMessage.text = message;
         alertMessage.gameObject.SetActive(true);
-        Debug.Log(alertMessage);
     }
 }
