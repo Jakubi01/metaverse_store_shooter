@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Data
+public static class Data
 {
-    public static int selectNumber;
+    public static int SelectNumber = 0;
 }
