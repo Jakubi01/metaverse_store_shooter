@@ -14,5 +14,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SelectScene.unity
     guid: e00310fbacf152e4dba143d241a59d91
+  - enabled: 1
+    path: Assets/Scenes/ShootingScene.unity
+    guid: 8aa3255ec16542444921dcf948073361
+  - enabled: 1
+    path: Assets/Scenes/ShopScene.unity
+    guid: a4f716606c6c6064095e48abd1914367
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

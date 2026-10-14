@@ -8,12 +8,16 @@ public static class SceneManagerExtension
     private const string LogInScene = "LogInScene";
     private const string SelectScene = "SelectScene";
     private const string GameScene = "GameScene";
+    private const string ShopScene = "ShopScene";
+    private const string ShootingScene = "ShootingScene";
 
     public enum SceneIndex
     {
         LogInScene,
         SelectScene,
-        GameScene
+        GameScene,
+        ShopScene,
+        ShootingScene
     }
     
     public static void SceneChange(SceneIndex sceneIndex)
@@ -30,6 +34,14 @@ public static class SceneManagerExtension
             
             case SceneIndex.SelectScene:
                 SceneManager.LoadScene(SelectScene);
+                break;
+
+            case SceneIndex.ShopScene:
+                SceneManager.LoadScene(ShopScene);
+                break;
+            
+            case SceneIndex.ShootingScene:
+                SceneManager.LoadScene(ShootingScene);
                 break;
             
             default:

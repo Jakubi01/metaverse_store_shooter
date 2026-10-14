@@ -5,12 +5,14 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    [SerializeField] private float moveSpeedMultiplier = 1f;
+    
     public GameObject charObj;
     public GameObject charObj2;
     public CinemachineCamera followCameraPrefab;
 
     private const float Speed = 1f;
-    private float _speedMultiplier = 1f;
+    private float _speedMultiplier;
     private const float RotationSpeed = 720f;
     private Vector2 _input;
     private Vector3 _moveDirection;
@@ -54,6 +56,8 @@ public class Player : MonoBehaviour
         
         var cineMachineFollow = _followCamera.GetComponent<CinemachineFollow>();
         cineMachineFollow.FollowOffset = new Vector3(0f, 2.15f, -3.0f);
+
+        _speedMultiplier = moveSpeedMultiplier;
     }
 
     private void FixedUpdate()
