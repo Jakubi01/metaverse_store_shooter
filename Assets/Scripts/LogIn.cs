@@ -91,7 +91,7 @@ public class LogIn : MonoBehaviour
         if (!CompareAccount(exception)) return;
 
         ShowAlert(string.Empty);
-        SceneManagerExtension.SceneChange(SceneManagerExtension.SceneIndex.SelectScene);
+        SceneManagerExtensions.SceneChange(SceneManagerExtensions.SceneIndex.SelectScene);
     }
     
     private bool CheckInputField()

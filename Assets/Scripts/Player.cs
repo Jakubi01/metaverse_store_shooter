@@ -14,6 +14,7 @@ public class Player : MonoBehaviour
     private const float Speed = 1f;
     private float _speedMultiplier;
     private const float RotationSpeed = 720f;
+    private bool bCanMove;
     private Vector2 _input;
     private Vector3 _moveDirection;
     private Rigidbody _rigidbody;
@@ -23,7 +24,7 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
-        switch (Data.SelectNumber)
+        switch (SelectData.SelectNumber)
         {
             case 0: // debug
                 charObj.SetActive(true);
@@ -58,17 +59,20 @@ public class Player : MonoBehaviour
         cineMachineFollow.FollowOffset = new Vector3(0f, 2.15f, -3.0f);
 
         _speedMultiplier = moveSpeedMultiplier;
+        bCanMove = true;
     }
 
     private void FixedUpdate()
     {
+        if(!bCanMove) return;
+        
         ProcessTranslate();
         ProcessRotate();
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (!enabled)
+        if (!enabled || !bCanMove)
         {
             _input = Vector2.zero;
             return;
@@ -117,4 +121,6 @@ public class Player : MonoBehaviour
 
         _rigidbody.MoveRotation(rotation);
     }
+
+    public void SetShouldStop(bool value) => bCanMove = value;
 }

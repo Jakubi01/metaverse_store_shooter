@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(BoxCollider))]
 public class Portal : MonoBehaviour
 {
-    [SerializeField] private SceneManagerExtension.SceneIndex worldType;
+    [SerializeField] private SceneManagerExtensions.SceneIndex worldType;
 
     private void Awake()
     {
@@ -18,6 +18,6 @@ public class Portal : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         
-        SceneManagerExtension.SceneChange(worldType);
+        SceneManagerExtensions.SceneChange(worldType);
     }
 }
