@@ -66,7 +66,7 @@ public class Player : MonoBehaviour
         bCanMove = true;
         
         _cineMachineFollow = _followCamera.GetComponent<CinemachineFollow>();
-        _defaultFollowOffset = new Vector3(0f, 2.15f, -3.0f);
+        _defaultFollowOffset = new Vector3(0f, 1.5f, -3.0f);
         if (_cineMachineFollow != null)
         {
             _cineMachineFollow.FollowOffset = _defaultFollowOffset;

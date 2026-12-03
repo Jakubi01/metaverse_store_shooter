@@ -14,7 +14,7 @@ public class GameManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            Cash = 1000;
+            Cash = 0;
         }
         else
         {
