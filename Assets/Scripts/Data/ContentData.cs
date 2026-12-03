@@ -9,10 +9,10 @@ namespace Data
     {
         [SerializeField] private Sprite image;
         [SerializeField] private string description;
+        [SerializeField] private int price;
     
         public Sprite Sprite => image;
         public string Description => description;
-
-        public abstract void OnButtonClick();
+        public int Price => price;
     }
 }
